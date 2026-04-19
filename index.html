@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perdón Verito 💖</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(0,0,0,0.35);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: latido 1s infinite;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    #mensajes {
+      text-align: left;
+      max-height: 400px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .corazones {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .corazon {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-10%); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💔 Perdóname Verito 💔</h1>
+    <p>Yo te quelo muchoooo 💖</p>
+    <div id="mensajes"></div>
+  </div>
+
+  <div class="corazones" id="corazones"></div>
+
+  <script>
+    // Generar 1000 veces el mensaje
+    const contenedorMensajes = document.getElementById("mensajes");
+    for (let i = 1; i <= 1000; i++) {
+      const linea = document.createElement("div");
+      linea.textContent = i + ". Perdóname Verito 💖";
+      contenedorMensajes.appendChild(linea);
+    }
+
+    // Corazones animados
+    const contenedor = document.getElementById("corazones");
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerText = "❤️";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      contenedor.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 5000);
+    }
+
+    setInterval(crearCorazon, 250);
+  </script>
+</body>
+</html>
